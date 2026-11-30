@@ -1,92 +1,25 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="MinesweeperReborn.Android.Views.MainView">
-    <Grid x:Name="RootGrid">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <Menu Grid.Row="0">
-            <MenuItem Header="Game">
-                <MenuItem Header="New Game"/>
-                <Separator/>
-                <MenuItem Header="Statistics"/>
-                <MenuItem Header="Settings"/>
-                <MenuItem Header="Change Appearance"/>
-                <Separator/>
-                <MenuItem Header="Exit"/>
-            </MenuItem>
-            <MenuItem Header="Settings">
-                <MenuItem Header="Game Settings"/>
-                <MenuItem Header="Application Settings"/>
-                <Separator/>
-                <MenuItem Header="Check for Updates"/>
-            </MenuItem>
-            <MenuItem Header="Help">
-                <MenuItem Header="Show Help"/>
-                <Separator/>
-                <MenuItem Header="About"/>
-                <Separator/>
-                <MenuItem Header="More Games"/>
-            </MenuItem>
-        </Menu>
-
-        <Viewbox Grid.Row="1"
-                 Stretch="Uniform"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Center"
-                 Margin="10">
-            <Grid Width="400">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-
-                <UniformGrid Grid.Row="0"
-                             Rows="5"
-                             Columns="10"
-                             Margin="0,0,0,10"/>
-
-                <DockPanel Grid.Row="1" LastChildFill="True">
-                    <StackPanel DockPanel.Dock="Left"
-                                Orientation="Horizontal"
-                                VerticalAlignment="Center">
-                        <TextBlock Text="⏱"
-                                   FontSize="32"
-                                   Margin="0,0,8,0"
-                                   VerticalAlignment="Center"/>
-                        <Border BorderBrush="Gray"
-                                BorderThickness="1"
-                                CornerRadius="6"
-                                Padding="8,4"
-                                MinWidth="80">
-                            <TextBlock Text="0"
-                                       FontSize="18"
-                                       HorizontalAlignment="Center"/>
-                        </Border>
-                    </StackPanel>
-
-                    <StackPanel DockPanel.Dock="Right"
-                                Orientation="Horizontal"
-                                VerticalAlignment="Center">
-                        <Border BorderBrush="Gray"
-                                BorderThickness="1"
-                                CornerRadius="6"
-                                Padding="8,4"
-                                MinWidth="80"
-                                Margin="0,0,8,0">
-                            <TextBlock Text="10"
-                                       FontSize="18"
-                                       HorizontalAlignment="Center"/>
-                        </Border>
-                        <TextBlock Text="✿"
-                                   FontSize="32"
-                                   VerticalAlignment="Center"/>
-                    </StackPanel>
-                    <Grid/>
-                </DockPanel>
-            </Grid>
-        </Viewbox>
+    <Grid RowDefinitions="Auto,*">
+        <Border x:Name="NavigationBar"
+                Grid.Row="0"
+                Padding="8"
+                IsVisible="False"
+                Background="#FF303030">
+            <DockPanel>
+                <Button x:Name="BackButton"
+                        DockPanel.Dock="Left"
+                        Content="‹"
+                        FontSize="24"
+                        Padding="12,0"
+                        Click="Back_Click"/>
+                <TextBlock x:Name="PageTitle"
+                           VerticalAlignment="Center"
+                           FontSize="18"
+                           Margin="12,0"/>
+            </DockPanel>
+        </Border>
+        <ContentControl x:Name="ContentHost" Grid.Row="1"/>
     </Grid>
 </UserControl>

@@ -1,8 +1,10 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using MinesweeperReborn;
 using MinesweeperReborn.Android.ViewModels;
 using MinesweeperReborn.Android.Views;
+using MinesweeperReborn.Localization;
 
 namespace MinesweeperReborn.Android;
 
@@ -10,7 +12,12 @@ public partial class App : Avalonia.Application
 {
     public override void Initialize()
     {
+        JsonManager.Load();
+        MobileAssetInstaller.CopyBundledAssets();
+        ThemeManager.LoadTheme(AppSettings.CurrentTheme);
+        LanguageSettings.ApplyAtStartup();
         AvaloniaXamlLoader.Load(this);
+        MinesweeperReborn.App.ApplyThemePreference();
 #if DEBUG
         this.AttachDeveloperTools();
 #endif
@@ -20,7 +27,7 @@ public partial class App : Avalonia.Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow
+            desktop.MainWindow = new MinesweeperReborn.Android.Views.MainWindow
             {
                 DataContext = new MainViewModel()
             };

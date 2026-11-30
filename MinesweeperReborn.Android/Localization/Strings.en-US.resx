@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Minesweeper Reborn</value>
+  </data>
+  <data name="GameMenu" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="NewGame" xml:space="preserve">
+    <value>New Game</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="StatisticsBestTimes" xml:space="preserve">
+    <value>Best times</value>
+  </data>
+  <data name="StatisticsBestTimeEntry" xml:space="preserve">
+    <value>{0} s — {1}</value>
+  </data>
+  <data name="StatisticsClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="StatisticsCustomMode" xml:space="preserve">
+    <value>{0} × {1}, {2} mines</value>
+  </data>
+  <data name="StatisticsCurrentStreak" xml:space="preserve">
+    <value>Current streak: {0}</value>
+  </data>
+  <data name="StatisticsLongestLoseStreak" xml:space="preserve">
+    <value>Longest losing streak: {0}</value>
+  </data>
+  <data name="StatisticsLongestWinStreak" xml:space="preserve">
+    <value>Longest winning streak: {0}</value>
+  </data>
+  <data name="StatisticsNoBestTimes" xml:space="preserve">
+    <value>No records yet.</value>
+  </data>
+  <data name="StatisticsPlayedGames" xml:space="preserve">
+    <value>Games played: {0}</value>
+  </data>
+  <data name="StatisticsReset" xml:space="preserve">
+    <value>Reset statistics</value>
+  </data>
+  <data name="StatisticsResetPrompt" xml:space="preserve">
+    <value>Are you sure you want to reset statistics for the selected game mode?</value>
+  </data>
+  <data name="StatisticsRenameDifficulty" xml:space="preserve">
+    <value>Rename difficulty</value>
+  </data>
+  <data name="StatisticsSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="StatisticsWinPercentage" xml:space="preserve">
+    <value>Win percentage: {0}%</value>
+  </data>
+  <data name="StatisticsWonGames" xml:space="preserve">
+    <value>Games won: {0}</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="ChangeAppearance" xml:space="preserve">
+    <value>Change Appearance</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="GameSettings" xml:space="preserve">
+    <value>Game Settings</value>
+  </data>
+  <data name="ApplicationSettings" xml:space="preserve">
+    <value>Application Settings</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="ThemeAppearance" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>System setting</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="SystemLanguage" xml:space="preserve">
+    <value>System language</value>
+  </data>
+  <data name="Hungarian" xml:space="preserve">
+    <value>Hungarian</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="SelectedSuffix" xml:space="preserve">
+    <value>(selected)</value>
+  </data>
+  <data name="RestartToApply" xml:space="preserve">
+    <value>Restart the app to apply</value>
+  </data>
+  <data name="RestartNowPrompt" xml:space="preserve">
+    <value>The language has changed. Restart the app now to apply it?</value>
+  </data>
+  <data name="ModRestartNowPrompt" xml:space="preserve">
+    <value>The mod files have finished downloading. Restart the game now?</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Check for Updates</value>
+  </data>
+  <data name="UpdateSettings" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="CheckForUpdatesOnStartup" xml:space="preserve">
+    <value>Check for updates on startup</value>
+  </data>
+  <data name="SavedGames" xml:space="preserve">
+    <value>Saved Games</value>
+  </data>
+  <data name="UpdateTitle" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="LatestVersionInstalled" xml:space="preserve">
+    <value>The latest version is already installed.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Update available</value>
+  </data>
+  <data name="UpdatePrompt" xml:space="preserve">
+    <value>{0}
+{1}
+
+Open the GitHub Releases page?</value>
+  </data>
+  <data name="UpdateError" xml:space="preserve">
+    <value>Update error</value>
+  </data>
+  <data name="MissingReleaseTag" xml:space="preserve">
+    <value>The GitHub release does not contain a version tag.</value>
+  </data>
+  <data name="AppVersionUnavailable" xml:space="preserve">
+    <value>The application version could not be read.</value>
+  </data>
+  <data name="InvalidReleaseVersion" xml:space="preserve">
+    <value>Invalid GitHub version tag: {0}</value>
+  </data>
+  <data name="HelpMenu" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="ShowHelp" xml:space="preserve">
+    <value>Show Help</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Minesweeper Reborn</value>
+  </data>
+  <data name="AboutMenu" xml:space="preserve">
+    <value>About Minesweeper</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>The modernized version of the Windows 7 Minesweeper.</value>
+  </data>
+  <data name="AboutCredits" xml:space="preserve">
+    <value>Developed by vgeri108 · © 2026</value>
+  </data>
+  <data name="AboutCommitHash" xml:space="preserve">
+    <value>Commit: {0}</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>License: GNU GPL v3.0-only</value>
+  </data>
+  <data name="AboutMoreInfo" xml:space="preserve">
+    <value>More information</value>
+  </data>
+  <data name="AboutGameVersion" xml:space="preserve">
+    <value>Minesweeper: {0}</value>
+  </data>
+  <data name="AboutOperatingSystem" xml:space="preserve">
+    <value>Operating system: {0}</value>
+  </data>
+  <data name="AboutWindowsVersion" xml:space="preserve">
+    <value>Windows: {0}.{1} (build: {2})</value>
+  </data>
+  <data name="MoreGames" xml:space="preserve">
+    <value>More Games Online</value>
+  </data>
+  <data name="GameResultWonTitle" xml:space="preserve">
+    <value>You Won</value>
+  </data>
+  <data name="GameResultLostTitle" xml:space="preserve">
+    <value>Game Over</value>
+  </data>
+  <data name="GameResultWonMessage" xml:space="preserve">
+    <value>Congratulations, you won the game!</value>
+  </data>
+  <data name="GameResultLostMessage" xml:space="preserve">
+    <value>Sorry, you lost. Better luck next time!</value>
+  </data>
+  <data name="GameResultTime" xml:space="preserve">
+    <value>Time: {0} seconds</value>
+  </data>
+  <data name="GameResultBestTime" xml:space="preserve">
+    <value>Best time: {0}</value>
+  </data>
+  <data name="GameResultDate" xml:space="preserve">
+    <value>Date: {0}</value>
+  </data>
+  <data name="GameResultSeconds" xml:space="preserve">
+    <value>{0} seconds</value>
+  </data>
+  <data name="GameResultReplay" xml:space="preserve">
+    <value>Replay</value>
+  </data>
+  <data name="NewGameSettingsDialogTitle" xml:space="preserve">
+    <value>Game settings changed</value>
+  </data>
+  <data name="NewGameMenuDialogTitle" xml:space="preserve">
+    <value>Start a new game</value>
+  </data>
+  <data name="NewGameMenuDialogPrompt" xml:space="preserve">
+    <value>Are you sure you want to start a new game?</value>
+  </data>
+  <data name="NewGameMenuStartOption" xml:space="preserve">
+    <value>➜ Start a new game</value>
+  </data>
+  <data name="NewGameMenuCancelOption" xml:space="preserve">
+    <value>➜ Finish the current game</value>
+  </data>
+  <data name="NewGameMenuCancelNote" xml:space="preserve">
+    <value>Return to the current game</value>
+  </data>
+  <data name="NewGameSettingsDialogPrompt" xml:space="preserve">
+    <value>These settings can't be applied to the game currently in progress. What would you like to do?</value>
+  </data>
+  <data name="StartNewGameWithSettings" xml:space="preserve">
+    <value>➜ Exit and start a new game with the new settings</value>
+  </data>
+  <data name="StartNewGameLossNote" xml:space="preserve">
+    <value>This will count as a loss in the statistics.</value>
+  </data>
+  <data name="FinishCurrentGame" xml:space="preserve">
+    <value>➜ Finish the current game</value>
+  </data>
+  <data name="SettingsApplyNextGame" xml:space="preserve">
+    <value>The new settings will take effect starting with the next game.</value>
+  </data>
+  <data name="SaveGameCloseDialogTitle" xml:space="preserve">
+    <value>Close game</value>
+  </data>
+  <data name="SaveGameCloseDialogPrompt" xml:space="preserve">
+    <value>What would you like to do with the game in progress?</value>
+  </data>
+  <data name="SaveGame" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="DontSaveGame" xml:space="preserve">
+    <value>Don't save</value>
+  </data>
+  <data name="LoadGameDialogTitle" xml:space="preserve">
+    <value>Continue saved game</value>
+  </data>
+  <data name="LoadGameDialogPrompt" xml:space="preserve">
+    <value>Would you like to continue the saved game?</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Difficulty</value>
+  </data>
+  <data name="FirstStartDifficultyTitle" xml:space="preserve">
+    <value>Choose a difficulty</value>
+  </data>
+  <data name="FirstStartDifficultyPrompt" xml:space="preserve">
+    <value>Which difficulty would you like to play?</value>
+  </data>
+  <data name="FirstStartDifficultyNote" xml:space="preserve">
+    <value>Note: You can change the difficulty later by selecting Settings from the Game menu.</value>
+  </data>
+  <data name="Beginner" xml:space="preserve">
+    <value>Beginner</value>
+  </data>
+  <data name="BeginnerMineCount" xml:space="preserve">
+    <value>10 mines</value>
+  </data>
+  <data name="BeginnerGrid" xml:space="preserve">
+    <value>9 × 9 grid</value>
+  </data>
+  <data name="Intermediate" xml:space="preserve">
+    <value>Intermediate</value>
+  </data>
+  <data name="IntermediateMineCount" xml:space="preserve">
+    <value>40 mines</value>
+  </data>
+  <data name="IntermediateGrid" xml:space="preserve">
+    <value>16 × 16 grid</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Expert</value>
+  </data>
+  <data name="AdvancedMineCount" xml:space="preserve">
+    <value>99 mines</value>
+  </data>
+  <data name="AdvancedGrid" xml:space="preserve">
+    <value>16 × 30 grid</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="HeightRange" xml:space="preserve">
+    <value>Height (9–24):</value>
+  </data>
+  <data name="WidthRange" xml:space="preserve">
+    <value>Width (9–30):</value>
+  </data>
+  <data name="MinesRange" xml:space="preserve">
+    <value>Mines ({0}-{1}):</value>
+  </data>
+  <data name="PlaySounds" xml:space="preserve">
+    <value>Play sounds</value>
+  </data>
+  <data name="ShowTips" xml:space="preserve">
+    <value>Show tips</value>
+  </data>
+  <data name="AlwaysContinueSavedGame" xml:space="preserve">
+    <value>Always continue the saved game</value>
+  </data>
+  <data name="AlwaysSaveOnExit" xml:space="preserve">
+    <value>Always save the game on exit</value>
+  </data>
+  <data name="EnableQuestionMarks" xml:space="preserve">
+    <value>Enable question marks (right-click twice)</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ThemeSelectTitle" xml:space="preserve">
+    <value>Themes</value>
+  </data>
+  <data name="ThemeSelectHeading" xml:space="preserve">
+    <value>Select a theme</value>
+  </data>
+  <data name="ThemeNameLabel" xml:space="preserve">
+    <value>Theme name: {0}</value>
+  </data>
+  <data name="ThemeCreatorLabel" xml:space="preserve">
+    <value>Created by: {0}</value>
+  </data>
+  <data name="ThemeDescriptionLabel" xml:space="preserve">
+    <value>Description: {0}</value>
+  </data>
+  <data name="ThemeLicenseLabel" xml:space="preserve">
+    <value>License:</value>
+  </data>
+  <data name="ThemeLicenseMoreInfo" xml:space="preserve">
+    <value>More information</value>
+  </data>
+  <data name="ThemeBoard" xml:space="preserve">
+    <value>Board</value>
+  </data>
+  <data name="ThemeMines" xml:space="preserve">
+    <value>Mines</value>
+  </data>
+  <data name="ThemeNumbers" xml:space="preserve">
+    <value>Numbers</value>
+  </data>
+  <data name="ThemeBackground" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="DiscordDetails" xml:space="preserve">
+    <value>Playing Minesweeper Reborn</value>
+  </data>
+  <data name="DiscordLargeText" xml:space="preserve">
+    <value>Minesweeper Reborn</value>
+  </data>
+  <data name="DiscordState" xml:space="preserve">
+    <value>{0}x{1} board with {2} mines</value>
+  </data>
+</root>

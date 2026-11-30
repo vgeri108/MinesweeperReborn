@@ -1,0 +1,177 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:loc="clr-namespace:MinesweeperReborn.Localization;assembly=MinesweeperReborn.Android"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="MinesweeperReborn.Views.Settings"
+        FontSize="12">
+
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- NEHÉZSÉGI SZINT -->
+        <GroupBox Header="{x:Static loc:Strings.Difficulty}" Grid.Row="0">
+            <Grid Margin="10">
+
+                <!-- 2 oszlop: bal oldali rádiók + jobb oldali egyéni -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <!-- bal oldali rádiók -->
+                    <ColumnDefinition Width="0"/>
+                    <!-- minimális távolság -->
+                    <ColumnDefinition Width="*"/>
+                    <!-- jobb oldali egyéni -->
+                </Grid.ColumnDefinitions>
+
+                <!-- Bal oldali 3 rádió -->
+                <StackPanel Grid.Column="0" Orientation="Vertical">
+
+                    <RadioButton x:Name="Easy" Margin="0,0,0,8" VerticalContentAlignment="Center" IsChecked="True" GroupName="difficulty">
+                        <StackPanel Margin="2,0,0,0">
+                            <TextBlock Text="{x:Static loc:Strings.Beginner}"/>
+                            <TextBlock Text="{x:Static loc:Strings.BeginnerMineCount}"/>
+                            <TextBlock Text="{x:Static loc:Strings.BeginnerGrid}"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="Intermediate" Margin="0,0,0,8" VerticalContentAlignment="Center" GroupName="difficulty">
+                        <StackPanel Margin="2,0,0,0">
+                            <TextBlock Text="{x:Static loc:Strings.Intermediate}"/>
+                            <TextBlock Text="{x:Static loc:Strings.IntermediateMineCount}"/>
+                            <TextBlock Text="{x:Static loc:Strings.IntermediateGrid}"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="Advanced" Margin="0,0,0,0" VerticalContentAlignment="Center" GroupName="difficulty">
+                        <StackPanel Margin="2,0,0,0">
+                            <TextBlock Text="{x:Static loc:Strings.Advanced}"/>
+                            <TextBlock Text="{x:Static loc:Strings.AdvancedMineCount}"/>
+                            <TextBlock Text="{x:Static loc:Strings.AdvancedGrid}"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                </StackPanel>
+
+                <!-- Jobb oldali Egyéni + mezők -->
+                <StackPanel Grid.Column="2" Orientation="Vertical" Margin="0">
+
+                    <!-- Egyéni radiobutton -->
+                    <RadioButton x:Name="rbCustom"
+                                 Content="{x:Static loc:Strings.Custom}"
+                                 Margin="0,0,0,10"
+                                 GroupName="difficulty"/>
+
+                    <!-- Egyéni mezők -->
+                    <Grid Margin="10,0,0,0">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="105"/>
+                            <!-- címkék -->
+                            <ColumnDefinition Width="Auto"/>
+                            <!-- textboxok -->
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Magasság -->
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                 Text="{x:Static loc:Strings.HeightRange}"
+                                 Margin="0,0,5,5"
+                                 IsEnabled="{Binding IsChecked, ElementName=rbCustom}"/>
+
+                        <TextBox Grid.Row="0" Grid.Column="1"
+                                 Width="50"
+                                 Height="20"
+                                 Padding="2,0,2,0"
+                                 x:Name="tbHeight"
+                                 IsEnabled="{Binding IsChecked, ElementName=rbCustom}"
+                                 Margin="0,0,0,5" Text="9"
+                                 TextChanged="tbHeight_TextChanged"
+                                 LostFocus="tbHeight_LostFocus"/>
+
+                        <!-- Szélesség -->
+                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                   Text="{x:Static loc:Strings.WidthRange}"
+                                   Margin="0,0,5,5"/>
+
+                        <TextBox Grid.Row="1" Grid.Column="1"
+                                 Width="50"
+                                 Height="20"
+                                 Padding="2,0,2,0"
+                                 x:Name="tbWidth"
+                                 IsEnabled="{Binding IsChecked, ElementName=rbCustom}"
+                                 Margin="0,0,0,5" Text="9"
+                                 TextChanged="tbWidth_TextChanged"
+                                 LostFocus="tbWidth_LostFocus"/>
+
+                        <!-- Aknák -->
+                        <TextBlock x:Name="MineCountText"
+                                   Grid.Row="2" Grid.Column="0"
+                                   Text="{x:Static loc:Strings.MinesRange}"
+                                   Margin="0,0,5,0" IsEnabled="{Binding IsChecked, ElementName=rbCustom}"/>
+
+                        <TextBox Grid.Row="2" Grid.Column="1"
+                                 Width="50"
+                                 Height="20"
+                                 Padding="2,0,2,0"
+                                 x:Name="tbMines"
+                                 IsEnabled="{Binding IsChecked, ElementName=rbCustom}" Text="10"
+                                 TextChanged="tbMines_TextChanged"
+                                 LostFocus="tbMines_LostFocus"/>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </Grid>
+        </GroupBox>
+
+        <!-- EGYÉB BEÁLLÍTÁSOK -->
+        <StackPanel Grid.Row="2" Margin="15,0,10,0">
+
+            <!-- <CheckBox x:Name="Animations" Margin="0,0,0,8" IsChecked="True">
+                <TextBlock Text="Animációk megjelenítése"/>
+            </CheckBox> -->
+            <CheckBox x:Name="Sounds" Margin="0,0,0,8" IsChecked="True" >
+                <TextBlock Text="{x:Static loc:Strings.PlaySounds}"/>
+            </CheckBox>
+            <CheckBox x:Name="Tips" Margin="0,0,0,8" IsChecked="True">
+                <TextBlock Text="{x:Static loc:Strings.ShowTips}"/>
+            </CheckBox>
+            <CheckBox x:Name="ContinueSaved" Margin="0,0,0,8">
+                <TextBlock Text="{x:Static loc:Strings.AlwaysContinueSavedGame}"/>
+            </CheckBox>
+            <CheckBox x:Name="SaveExit" Margin="0,0,0,8">
+                <TextBlock Text="{x:Static loc:Strings.AlwaysSaveOnExit}"/>
+            </CheckBox>
+            <CheckBox x:Name="QuestionMarks" Margin="0,0,0,8" IsChecked="True">
+                <TextBlock Text="{x:Static loc:Strings.EnableQuestionMarks}"
+                           TextWrapping="Wrap"/>
+            </CheckBox>
+
+        </StackPanel>
+
+        <!-- GOMBOK -->
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,10,10,0">
+            <Button Classes="dialog-button" Content="{x:Static loc:Strings.Ok}" Width="105" Click="OK_Click" Margin="0,0,10,0"/>
+            <Button Classes="dialog-button" Content="{x:Static loc:Strings.Cancel}" Width="105" Click="Cancel_Click"/>
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

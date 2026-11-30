@@ -1,0 +1,66 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:loc="clr-namespace:MinesweeperReborn.Localization;assembly=MinesweeperReborn.Android"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="MinesweeperReborn.Views.AppSettingsMenu">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0">
+            <StackPanel>
+                <GroupBox Header="{x:Static loc:Strings.UpdateSettings}">
+                    <StackPanel>
+                        <CheckBox x:Name="UpdateCheck" Margin="0,0,0,0" IsChecked="True">
+                            <TextBlock Text="{x:Static loc:Strings.CheckForUpdatesOnStartup}"/>
+                        </CheckBox>
+                        <Button Classes="dialog-button" x:Name="CheckUpdates" Content="{x:Static loc:Strings.CheckForUpdates}" Margin="5" Click="CheckUpdates_Click"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="{x:Static loc:Strings.Language}">
+                    <ComboBox x:Name="LanguagePreferenceComboBox" Margin="5">
+                        <ComboBoxItem Content="{x:Static loc:Strings.SystemLanguage}" Tag="System"/>
+                        <ComboBoxItem Content="{x:Static loc:Strings.Hungarian}" Tag="Hungarian"/>
+                        <ComboBoxItem Content="{x:Static loc:Strings.English}" Tag="English"/>
+                    </ComboBox>
+                </GroupBox>
+                <GroupBox Header="{x:Static loc:Strings.ThemeAppearance}">
+                    <ComboBox x:Name="ThemePreferenceComboBox" Margin="5">
+                        <ComboBoxItem Content="{x:Static loc:Strings.SystemTheme}" Tag="System"/>
+                        <ComboBoxItem Content="{x:Static loc:Strings.LightTheme}" Tag="Light"/>
+                        <ComboBoxItem Content="{x:Static loc:Strings.DarkTheme}" Tag="Dark"/>
+                    </ComboBox>
+                </GroupBox>
+                <GroupBox Header="{x:Static loc:Strings.SavedGames}">
+                    <StackPanel>
+                        <CheckBox x:Name="ContinueSaved" Content="{x:Static loc:Strings.AlwaysContinueSavedGame}" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="SaveExit" Content="{x:Static loc:Strings.AlwaysSaveOnExit}" Margin="0,0,0,8"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+            <Button Classes="dialog-button" Content="{x:Static loc:Strings.Ok}" Width="105" Click="OK_Click" Margin="0,0,10,0"/>
+            <Button Classes="dialog-button" Content="{x:Static loc:Strings.Cancel}" Width="105" Click="Cancel_Click"/>
+        </StackPanel>
+        <GroupBox Header="Bővítmények" Grid.Row="1">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Classes="mod-button" Content="Mod Platform telepítése" Click="InstallModPlatform_Click"/>
+                    <Button Classes="mod-button" Content="Mod mappa megnyitása" Click="OpenModFolder_Click" Grid.Column="1"/>
+                </Grid>
+                <Button Classes="mod-button" Content="Mod Böngésző telepítése (Mod Platform szükséges)" Click="InstallModBrowser_Click"/>
+                <Button Classes="mod-button" x:Name="InstallThemeBrowser" Content="Téma böngésző telepítése (Mod Platform szükséges)" IsEnabled="False" Click="InstallThemeBrowser_Click"/>
+                <ProgressBar x:Name="ModDownloadProgress" Margin="5" Height="8" IsIndeterminate="True" IsVisible="False"/>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</UserControl>
