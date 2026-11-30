@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace MinesweeperReborn.Android.UI.Views;
+namespace MinesweeperReborn.Android.Views;
 
 public partial class MainWindow : Window
 {

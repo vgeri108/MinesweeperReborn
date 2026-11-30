@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="MinesweeperReborn.Android.csproj" />
+  <Project Path="MinesweeperReborn.Android.csproj">
+    <Deploy />
+  </Project>
 </Solution>

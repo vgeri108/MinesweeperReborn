@@ -2,7 +2,7 @@
 using Avalonia;
 using Avalonia.Controls;
 
-namespace MinesweeperReborn.Android.UI.Views;
+namespace MinesweeperReborn.Android.Views;
 
 public partial class MainView : UserControl
 {

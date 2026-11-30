@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using MinesweeperReborn.Android.UI.ViewModels;
+using MinesweeperReborn.Android.ViewModels;
 
-namespace MinesweeperReborn.Android.UI;
+namespace MinesweeperReborn.Android;
 
 /// <summary>
 /// Given a view model, returns the corresponding view if possible.

@@ -1,12 +1,12 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using MinesweeperReborn.Android.UI.ViewModels;
-using MinesweeperReborn.Android.UI.Views;
+using MinesweeperReborn.Android.ViewModels;
+using MinesweeperReborn.Android.Views;
 
-namespace MinesweeperReborn.Android.UI;
+namespace MinesweeperReborn.Android;
 
-public partial class App : Application
+public partial class App : Avalonia.Application
 {
     public override void Initialize()
     {

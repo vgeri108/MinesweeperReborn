@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace MinesweeperReborn.Android.UI.ViewModels;
+namespace MinesweeperReborn.Android.ViewModels;
 
 public abstract class ViewModelBase : ObservableObject
 {
