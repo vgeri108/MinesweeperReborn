@@ -1,18 +1,92 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:MinesweeperReborn.Android.UI.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="MinesweeperReborn.Android.UI.Views.MainView"
-             x:DataType="vm:MainViewModel">
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+             x:Class="MinesweeperReborn.Android.UI.Views.MainView">
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+        <Menu Grid.Row="0">
+            <MenuItem Header="Game">
+                <MenuItem Header="New Game"/>
+                <Separator/>
+                <MenuItem Header="Statistics"/>
+                <MenuItem Header="Settings"/>
+                <MenuItem Header="Change Appearance"/>
+                <Separator/>
+                <MenuItem Header="Exit"/>
+            </MenuItem>
+            <MenuItem Header="Settings">
+                <MenuItem Header="Game Settings"/>
+                <MenuItem Header="Application Settings"/>
+                <Separator/>
+                <MenuItem Header="Check for Updates"/>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="Show Help"/>
+                <Separator/>
+                <MenuItem Header="About"/>
+                <Separator/>
+                <MenuItem Header="More Games"/>
+            </MenuItem>
+        </Menu>
+
+        <Viewbox Grid.Row="1"
+                 Stretch="Uniform"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 Margin="10">
+            <Grid Width="400">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <UniformGrid Grid.Row="0"
+                             Rows="5"
+                             Columns="10"
+                             Margin="0,0,0,10"/>
+
+                <DockPanel Grid.Row="1" LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Left"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="⏱"
+                                   FontSize="32"
+                                   Margin="0,0,8,0"
+                                   VerticalAlignment="Center"/>
+                        <Border BorderBrush="Gray"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="8,4"
+                                MinWidth="80">
+                            <TextBlock Text="0"
+                                       FontSize="18"
+                                       HorizontalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Right"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <Border BorderBrush="Gray"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="8,4"
+                                MinWidth="80"
+                                Margin="0,0,8,0">
+                            <TextBlock Text="10"
+                                       FontSize="18"
+                                       HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="✿"
+                                   FontSize="32"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Grid/>
+                </DockPanel>
+            </Grid>
+        </Viewbox>
+    </Grid>
 </UserControl>
