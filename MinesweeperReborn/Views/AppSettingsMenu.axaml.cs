@@ -92,7 +92,7 @@ namespace MinesweeperReborn.Views
 
         private async void InstallModPlatform_Click(object? sender, RoutedEventArgs e)
         {
-            const string manifestUrl = "https://raw.githubusercontent.com/vgeri108/MinesweeperRebornPackages/refs/heads/main/ModLoader/ModLoaderFiles.txt";
+            const string manifestUrl = "https://raw.githubusercontent.com/vgeri108/Packages/refs/heads/main/ModLoader/ModLoaderFiles.txt";
             string linksPath = Path.Combine(Path.GetTempPath(), "MODlinks.txt");
             ModDownloadProgress.IsVisible = true;
             try
@@ -128,9 +128,43 @@ namespace MinesweeperReborn.Views
             }
         }
 
-        private void InstallModBrowser_Click(object? sender, RoutedEventArgs e)
+        private async void InstallModBrowser_Click(object? sender, RoutedEventArgs e)
         {
+            const string manifestUrl = "https://raw.githubusercontent.com/vgeri108/Packages/refs/heads/main/ModBrowser/ModBrowserFIles.txt";
+            string linksPath = Path.Combine(Path.GetTempPath(), "ModBrowserLinks.txt");
+            ModDownloadProgress.IsVisible = true;
+            try
+            {
+                await Wget.DownloadAsync(manifestUrl, linksPath);
+                foreach (string url in File.ReadAllLines(linksPath))
+                {
+                    if (!string.IsNullOrWhiteSpace(url))
+                    {
+                        string fileName = Path.GetFileName(new Uri(url).LocalPath);
+                        await Wget.DownloadAsync(url, Path.Combine(AppSettings.ModsDirectory, fileName));
+                    }
+                }
+            }
+            finally
+            {
+                ModDownloadProgress.IsVisible = false;
+            }
 
+            string? result = await MessageBoxManager.GetMessageBoxCustom(new MessageBoxCustomParams
+            {
+                ContentTitle = Strings.ApplicationSettings,
+                ContentMessage = Strings.ModRestartNowPrompt,
+                ButtonDefinitions = new[]
+                {
+                    new ButtonDefinition { Name = Strings.Yes, IsDefault = true },
+                    new ButtonDefinition { Name = Strings.No, IsCancel = true }
+                }
+            }).ShowWindowDialogAsync(this);
+            if (result == Strings.Yes)
+            {
+                RestartRequested = true;
+                Close();
+            }
         }
 
         private void InstallThemeBrowser_Click(object? sender, RoutedEventArgs e)
