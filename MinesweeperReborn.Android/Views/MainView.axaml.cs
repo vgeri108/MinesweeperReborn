@@ -11,7 +11,7 @@ public partial class MainView : UserControl
     {
         InitializeComponent();
         MobileNavigation.StateChanged += UpdateNavigationBar;
-        MobileNavigation.Initialize(ContentHost, new MinesweeperReborn.MainWindow());
+        MobileNavigation.Initialize(ContentHost, new MinesweeperReborn.GameView());
     }
 
     private void UpdateNavigationBar()

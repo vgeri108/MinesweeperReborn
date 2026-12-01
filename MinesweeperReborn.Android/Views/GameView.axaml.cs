@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace MinesweeperReborn;
 
-public partial class MainWindow : MobileView
+public partial class GameView : MobileView
 {
     private Game game = new(GameDetails.Height, GameDetails.Width, GameDetails.MineCount, GameDetails.Seed);
     public Action StartNewGameEvent => StartNewGame;
@@ -31,7 +31,7 @@ public partial class MainWindow : MobileView
 
     public override string DisplayTitle => Strings.AppTitle;
 
-    public MainWindow()
+    public GameView()
     {
         InitializeComponent();
         ApplyThemeImages();

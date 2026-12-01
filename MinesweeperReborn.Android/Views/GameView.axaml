@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:loc="clr-namespace:MinesweeperReborn.Localization;assembly=MinesweeperReborn.Android"
         mc:Ignorable="d"
-        x:Class="MinesweeperReborn.MainWindow">
+        x:Class="MinesweeperReborn.GameView">
     <Grid x:Name="RootGrid">
 
         <Grid.RowDefinitions>
