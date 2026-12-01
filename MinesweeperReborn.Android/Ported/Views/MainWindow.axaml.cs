@@ -27,6 +27,7 @@ public partial class MainWindow : MobileView
     private double pausedTimerSeconds;
     private readonly DispatcherTimer uiTimer = new() { Interval = TimeSpan.FromMilliseconds(100) };
     private Draw? boardDraw;
+    private MobileTouchInput? mobileTouchInput;
 
     public override string DisplayTitle => Strings.AppTitle;
 
@@ -174,7 +175,15 @@ public partial class MainWindow : MobileView
     private void DrawGameBoard()
     {
         boardDraw = new Draw(game, GameBoard, MineCounter, OnGameOver);
-        MobileTouchInput.Attach(GameBoard, game, boardDraw.DrawBoard, OnGameOver);
+        mobileTouchInput?.Dispose();
+        mobileTouchInput = MobileTouchInput.Attach(
+            GameBoard,
+            BoardScrollViewer,
+            BoardTransform,
+            BoardBaseViewbox,
+            game,
+            boardDraw.DrawBoard,
+            OnGameOver);
     }
 
     public void Exit_Click(object? sender, RoutedEventArgs e) => RequestClose();
