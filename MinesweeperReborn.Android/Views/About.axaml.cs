@@ -48,8 +48,7 @@ public partial class About : MobileView
 
     private void FillInfo()
     {
-        Assembly assembly = Assembly.GetEntryAssembly()
-            ?? throw new InvalidOperationException(Strings.AppVersionUnavailable);
+        Assembly assembly = typeof(About).Assembly;
         var version = assembly.GetName().Version
             ?? throw new InvalidOperationException(Strings.AppVersionUnavailable);
         string? commitHash = assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
