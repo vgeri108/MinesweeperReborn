@@ -85,14 +85,17 @@ public partial class GameView : MobileView
 
     public async void NewGame_Click(object? sender, RoutedEventArgs e)
     {
-        if (!game.IsAllCellsAreHidden)
+        if (game.IsGameOver || game.IsAllCellsAreHidden)
         {
-            NewGame_MenuDialog newGameMenuDialog = new();
-            await ShowDialogWithPausedTimer(newGameMenuDialog);
-
-            if (newGameMenuDialog.Selected == "StartNew")
-                StartNewGame();
+            StartNewGame();
+            return;
         }
+
+        NewGame_MenuDialog newGameMenuDialog = new();
+        await ShowDialogWithPausedTimer(newGameMenuDialog);
+
+        if (newGameMenuDialog.Selected == "StartNew")
+            StartNewGame();
     }
 
     private void StartNewGame()
