@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace MinesweeperReborn.Android;
 
 [Activity(
-    Label = "MinesweeperReborn.Android",
+    Label = "Minesweeper Reborn",
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
     MainLauncher = true,
