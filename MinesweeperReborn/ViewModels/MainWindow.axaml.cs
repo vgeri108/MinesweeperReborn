@@ -106,15 +106,18 @@ public partial class MainWindow : Window
 
     public async void NewGame_Click(object? sender, RoutedEventArgs e)
     {
-        if (!game.IsAllCellsAreHidden)
+        if (game.IsGameOver || game.IsAllCellsAreHidden)
         {
-            NewGame_MenuDialog newGame_MenuDialog = new NewGame_MenuDialog();
-            await ShowDialogWithPausedTimer(newGame_MenuDialog);
+            StartNewGame();
+            return;
+        }
 
-            if (newGame_MenuDialog.Selected == "StartNew")
-            {
-                StartNewGame();
-            }
+        NewGame_MenuDialog newGame_MenuDialog = new NewGame_MenuDialog();
+        await ShowDialogWithPausedTimer(newGame_MenuDialog);
+
+        if (newGame_MenuDialog.Selected == "StartNew")
+        {
+            StartNewGame();
         }
     }
 
