@@ -38,18 +38,20 @@ namespace MinesweeperReborn
         private readonly List<bool> hoveredCells = new();
         private readonly ButtonClicks buttonClicks;
         private readonly TextBlock mineCounter;
+        private readonly bool useMobileTouchInput;
         private IBrush buttonBackground = Brushes.Transparent;
         private IBrush cellHoverBrush = Brushes.Transparent;
         private double buttonCorner;
 
         private Dictionary<object, Bitmap> ImageCache = new Dictionary<object, Bitmap>();
 
-        public Draw(Game game, UniformGrid grid, TextBlock mineCounter, Action gameOver)
+        public Draw(Game game, UniformGrid grid, TextBlock mineCounter, Action gameOver, bool useMobileTouchInput = false)
         {
             this.game = game;
             this.grid = grid;
             buttonClicks = new ButtonClicks(game, DrawBoard, gameOver);
             this.mineCounter = mineCounter;
+            this.useMobileTouchInput = useMobileTouchInput;
 
             CacheImages();
             InitBoard();
@@ -109,9 +111,12 @@ namespace MinesweeperReborn
                     hoveredCells.Add(false);
                     btn.PointerEntered += (_, _) => SetCellHovered(index, true);
                     btn.PointerExited += (_, _) => SetCellHovered(index, false);
-                    btn.AddHandler(InputElement.PointerPressedEvent, buttonClicks.Button_LeftClick, RoutingStrategies.Bubble, handledEventsToo: true);
-                    btn.AddHandler(InputElement.PointerPressedEvent, buttonClicks.Button_RightClick, RoutingStrategies.Bubble, handledEventsToo: true);
-                    btn.AddHandler(InputElement.DoubleTappedEvent, buttonClicks.Button_DoubleClick, RoutingStrategies.Bubble, handledEventsToo: true);
+                    if (!useMobileTouchInput)
+                    {
+                        btn.AddHandler(InputElement.PointerPressedEvent, buttonClicks.Button_LeftClick, RoutingStrategies.Bubble, handledEventsToo: true);
+                        btn.AddHandler(InputElement.PointerPressedEvent, buttonClicks.Button_RightClick, RoutingStrategies.Bubble, handledEventsToo: true);
+                        btn.AddHandler(InputElement.DoubleTappedEvent, buttonClicks.Button_DoubleClick, RoutingStrategies.Bubble, handledEventsToo: true);
+                    }
 
                     btn.Content = CreateCellContent(CellStatus.Covered);
 

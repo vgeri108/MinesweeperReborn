@@ -174,7 +174,7 @@ public partial class GameView : MobileView
 
     private void DrawGameBoard()
     {
-        boardDraw = new Draw(game, GameBoard, MineCounter, OnGameOver);
+        boardDraw = new Draw(game, GameBoard, MineCounter, OnGameOver, useMobileTouchInput: true);
         mobileTouchInput?.Dispose();
         mobileTouchInput = MobileTouchInput.Attach(
             GameBoard,
