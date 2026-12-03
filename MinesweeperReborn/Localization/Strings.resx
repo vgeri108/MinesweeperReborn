@@ -225,6 +225,21 @@
   <data name="ModRestartNowPrompt" xml:space="preserve">
     <value>A modfájlok letöltése befejeződött. Újraindítja most a játékot?</value>
   </data>
+  <data name="Mods" xml:space="preserve">
+    <value>Bővítmények</value>
+  </data>
+  <data name="InstallModPlatform" xml:space="preserve">
+    <value>Mod Platform telepítése</value>
+  </data>
+  <data name="OpenModsFolder" xml:space="preserve">
+    <value>Mod mappa megnyitása</value>
+  </data>
+  <data name="InstallModBrowser" xml:space="preserve">
+    <value>Mod Böngésző telepítése (Mod Platform szükséges)</value>
+  </data>
+  <data name="InstallThemeBrowser" xml:space="preserve">
+    <value>Téma böngésző telepítése (Mod Platform szükséges)</value>
+  </data>
   <data name="CheckForUpdates" xml:space="preserve">
     <value>Frissítések keresése</value>
   </data>

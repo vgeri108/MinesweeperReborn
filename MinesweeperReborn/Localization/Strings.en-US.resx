@@ -225,6 +225,21 @@
   <data name="ModRestartNowPrompt" xml:space="preserve">
     <value>The mod files have finished downloading. Restart the game now?</value>
   </data>
+  <data name="Mods" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+  <data name="InstallModPlatform" xml:space="preserve">
+    <value>Install Mod Platform</value>
+  </data>
+  <data name="OpenModsFolder" xml:space="preserve">
+    <value>Open Mods Folder</value>
+  </data>
+  <data name="InstallModBrowser" xml:space="preserve">
+    <value>Install Mod Browser (requires Mod Platform)</value>
+  </data>
+  <data name="InstallThemeBrowser" xml:space="preserve">
+    <value>Install Theme Browser (requires Mod Platform)</value>
+  </data>
   <data name="CheckForUpdates" xml:space="preserve">
     <value>Check for Updates</value>
   </data>

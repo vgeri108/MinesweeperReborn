@@ -51,7 +51,7 @@
             <Button Classes="dialog-button" Content="{x:Static loc:Strings.Ok}" Width="105" Click="OK_Click" Margin="0,0,10,0"/>
             <Button Classes="dialog-button" Content="{x:Static loc:Strings.Cancel}" Width="105" Click="Cancel_Click"/>
         </StackPanel>
-        <GroupBox Header="Bővítmények" Grid.Row="1">
+        <GroupBox Header="{x:Static loc:Strings.Mods}" Grid.Row="1">
             <StackPanel>
                 
                 <Grid>
@@ -59,12 +59,12 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Button Classes="mod-button" Content="Mod Platform telepítése" Click="InstallModPlatform_Click"/>
-                    <Button Classes="mod-button" Content="Mod mappa megnyitása" Click="OpenModFolder_Click" Grid.Column="1"/>
+                    <Button Classes="mod-button" Content="{x:Static loc:Strings.InstallModPlatform}" Click="InstallModPlatform_Click"/>
+                    <Button Classes="mod-button" Content="{x:Static loc:Strings.OpenModsFolder}" Click="OpenModFolder_Click" Grid.Column="1"/>
                 </Grid>
 
-                <Button Classes="mod-button" Content="Mod Böngésző telepítése (Mod Platform szükséges)" Click="InstallModBrowser_Click"/>
-                <Button Classes="mod-button" x:Name="InstallThemeBrowser" Content="Téma böngésző telepítése (Mod Platform szükséges)" IsEnabled="False" Click="InstallThemeBrowser_Click"/>
+                <Button Classes="mod-button" Content="{x:Static loc:Strings.InstallModBrowser}" Click="InstallModBrowser_Click"/>
+                <Button Classes="mod-button" x:Name="InstallThemeBrowser" Content="{x:Static loc:Strings.InstallThemeBrowser}" IsEnabled="False" Click="InstallThemeBrowser_Click"/>
                 <ProgressBar x:Name="ModDownloadProgress" Margin="5" Height="8" IsIndeterminate="True" IsVisible="False"/>
             </StackPanel>
         </GroupBox>

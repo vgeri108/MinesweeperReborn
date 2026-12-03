@@ -533,6 +533,33 @@ namespace MinesweeperReborn.Localization {
                 return ResourceManager.GetString("Hungarian", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mod Böngésző telepítése (Mod Platform szükséges).
+        /// </summary>
+        public static string InstallModBrowser {
+            get {
+                return ResourceManager.GetString("InstallModBrowser", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mod Platform telepítése.
+        /// </summary>
+        public static string InstallModPlatform {
+            get {
+                return ResourceManager.GetString("InstallModPlatform", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Téma böngésző telepítése (Mod Platform szükséges).
+        /// </summary>
+        public static string InstallThemeBrowser {
+            get {
+                return ResourceManager.GetString("InstallThemeBrowser", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Középhaladó.
@@ -641,6 +668,15 @@ namespace MinesweeperReborn.Localization {
                 return ResourceManager.GetString("ModRestartNowPrompt", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bővítmények.
+        /// </summary>
+        public static string Mods {
+            get {
+                return ResourceManager.GetString("Mods", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to További játékok az interneten.
@@ -738,6 +774,15 @@ namespace MinesweeperReborn.Localization {
         public static string Ok {
             get {
                 return ResourceManager.GetString("Ok", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mod mappa megnyitása.
+        /// </summary>
+        public static string OpenModsFolder {
+            get {
+                return ResourceManager.GetString("OpenModsFolder", resourceCulture);
             }
         }
         
