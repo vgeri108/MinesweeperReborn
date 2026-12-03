@@ -393,6 +393,12 @@ Megnyitja a GitHub Releases oldalt?</value>
   <data name="VibrationSettings" xml:space="preserve">
     <value>Rezgés</value>
   </data>
+  <data name="FieldMarkingSettings" xml:space="preserve">
+    <value>Mező jelölés beállításai</value>
+  </data>
+  <data name="LongPressDuration" xml:space="preserve">
+    <value>Hosszú nyomás időtartama (ms)</value>
+  </data>
   <data name="No" xml:space="preserve">
     <value>Nem</value>
   </data>

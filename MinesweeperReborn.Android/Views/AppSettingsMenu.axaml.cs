@@ -23,8 +23,10 @@ public partial class AppSettingsMenu : MobileView
 
         MineVibrationSlider.Value = AppSettings.MineVibration;
         ActionVibrationSlider.Value = AppSettings.ActionVibration;
+        LongPressSlider.Value = AppSettings.LongPressDuration;
         MineVibrationValue.Text = $"{(int)MineVibrationSlider.Value} ms";
         ActionVibrationValue.Text = $"{(int)ActionVibrationSlider.Value} ms";
+        LongPressValue.Text = $"{(int)LongPressSlider.Value} ms";
     }
 
     private async void OK_Click(object? sender, RoutedEventArgs e)
@@ -34,6 +36,7 @@ public partial class AppSettingsMenu : MobileView
         AppSettings.AlwaysSaveGameOnExit = SaveExit.IsChecked == true;
         AppSettings.MineVibration = (int)MineVibrationSlider.Value;
         AppSettings.ActionVibration = (int)ActionVibrationSlider.Value;
+        AppSettings.LongPressDuration = (int)LongPressSlider.Value;
         AppSettings.ThemePreference = (AppThemePreference)ThemePreferenceComboBox.SelectedIndex;
         App.ApplyThemePreference();
 
@@ -63,5 +66,9 @@ public partial class AppSettingsMenu : MobileView
     private void ActionVibrationSlider_ValueChanged(object? sender, RangeBaseValueChangedEventArgs e)
     {
         ActionVibrationValue.Text = $"{(int)e.NewValue} ms";
+    }
+    private void LongPressSlider_ValueChanged(object? sender, RangeBaseValueChangedEventArgs e)
+    {
+        LongPressValue.Text = $"{(int)e.NewValue} ms";
     }
 }

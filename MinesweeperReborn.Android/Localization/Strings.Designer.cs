@@ -355,6 +355,24 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mező jelölés beállításai.
+        /// </summary>
+        public static string FieldMarkingSettings {
+            get {
+                return ResourceManager.GetString("FieldMarkingSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hosszú nyomás időtartama (ms).
+        /// </summary>
+        public static string LongPressDuration {
+            get {
+                return ResourceManager.GetString("LongPressDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Angol.
         /// </summary>
         public static string English {

@@ -393,6 +393,12 @@ Open the GitHub Releases page?</value>
   <data name="VibrationSettings" xml:space="preserve">
     <value>Vibration</value>
   </data>
+  <data name="FieldMarkingSettings" xml:space="preserve">
+    <value>Field Marking Settings</value>
+  </data>
+  <data name="LongPressDuration" xml:space="preserve">
+    <value>Long press duration (ms)</value>
+  </data>
   <data name="No" xml:space="preserve">
     <value>No</value>
   </data>

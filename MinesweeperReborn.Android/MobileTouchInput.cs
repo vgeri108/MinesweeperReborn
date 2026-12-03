@@ -24,7 +24,7 @@ internal sealed class MobileTouchInput : IDisposable
     private readonly ScrollViewer scrollViewer;
     private readonly LayoutTransformControl boardTransform;
     private readonly Viewbox boardBaseViewbox;
-    private readonly DispatcherTimer holdTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
+    private readonly DispatcherTimer holdTimer = new() { Interval = TimeSpan.FromMilliseconds(AppSettings.LongPressDuration) };
     private readonly Dictionary<IPointer, TouchState> touches = new();
     private IPointer? heldPointer;
     private double zoom = 1;
@@ -130,6 +130,7 @@ internal sealed class MobileTouchInput : IDisposable
         if (touches.Count == 1)
         {
             heldPointer = e.Pointer;
+            holdTimer.Interval = TimeSpan.FromMilliseconds(AppSettings.LongPressDuration);
             holdTimer.Start();
         }
         else

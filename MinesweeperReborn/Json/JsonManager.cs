@@ -52,7 +52,8 @@ namespace MinesweeperReborn
                 AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
                 EnableQuestionMarks = AppSettings.EnableQuestionMarks,
                 AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
-                ThemePreference = AppSettings.ThemePreference
+                ThemePreference = AppSettings.ThemePreference,
+                LongPressDuration = AppSettings.LongPressDuration
             };
 
             string json = JsonSerializer.Serialize(data, _jsonOptions);
@@ -77,7 +78,8 @@ namespace MinesweeperReborn
                     AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
                     EnableQuestionMarks = AppSettings.EnableQuestionMarks,
                     AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
-                    ThemePreference = AppSettings.ThemePreference
+                    ThemePreference = AppSettings.ThemePreference,
+                    LongPressDuration = AppSettings.LongPressDuration
                 };
             }
 
@@ -99,6 +101,7 @@ namespace MinesweeperReborn
             AppSettings.EnableQuestionMarks = data.EnableQuestionMarks;
             AppSettings.AutomaticUpdateSearch = data.AutomaticUpdateSearch;
             AppSettings.ThemePreference = data.ThemePreference;
+            AppSettings.LongPressDuration = data.LongPressDuration;
 
             return data;
         }
