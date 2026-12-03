@@ -1,3 +1,4 @@
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using MinesweeperReborn.Localization;
 using System;
@@ -19,6 +20,11 @@ public partial class AppSettingsMenu : MobileView
         SaveExit.IsChecked = AppSettings.AlwaysSaveGameOnExit;
         LanguagePreferenceComboBox.SelectedIndex = (int)LanguageSettings.Preference;
         ThemePreferenceComboBox.SelectedIndex = (int)AppSettings.ThemePreference;
+
+        MineVibrationSlider.Value = AppSettings.MineVibration;
+        ActionVibrationSlider.Value = AppSettings.ActionVibration;
+        MineVibrationValue.Text = $"{(int)MineVibrationSlider.Value} ms";
+        ActionVibrationValue.Text = $"{(int)ActionVibrationSlider.Value} ms";
     }
 
     private async void OK_Click(object? sender, RoutedEventArgs e)
@@ -26,6 +32,8 @@ public partial class AppSettingsMenu : MobileView
         AppSettings.AutomaticUpdateSearch = UpdateCheck.IsChecked == true;
         AppSettings.AlwaysContinueSavedGame = ContinueSaved.IsChecked == true;
         AppSettings.AlwaysSaveGameOnExit = SaveExit.IsChecked == true;
+        AppSettings.MineVibration = (int)MineVibrationSlider.Value;
+        AppSettings.ActionVibration = (int)ActionVibrationSlider.Value;
         AppSettings.ThemePreference = (AppThemePreference)ThemePreferenceComboBox.SelectedIndex;
         App.ApplyThemePreference();
 
@@ -47,4 +55,13 @@ public partial class AppSettingsMenu : MobileView
 
     private async void CheckUpdates_Click(object? sender, RoutedEventArgs e) =>
         await MobileNavigation.LaunchUriAsync(new Uri("https://github.com/vgeri108/MinesweeperReborn/releases"));
+
+    private void MineVibrationSlider_ValueChanged(object? sender, RangeBaseValueChangedEventArgs e)
+    {
+        MineVibrationValue.Text = $"{(int)e.NewValue} ms";
+    }
+    private void ActionVibrationSlider_ValueChanged(object? sender, RangeBaseValueChangedEventArgs e)
+    {
+        ActionVibrationValue.Text = $"{(int)e.NewValue} ms";
+    }
 }
