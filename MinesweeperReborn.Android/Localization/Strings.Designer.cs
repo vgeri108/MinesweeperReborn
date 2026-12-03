@@ -1184,6 +1184,33 @@ namespace MinesweeperReborn.Localization {
                 return ResourceManager.GetString("UpdateTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zászlózás rezgés időtartama (ms).
+        /// </summary>
+        public static string ActionVibrationDuration {
+            get {
+                return ResourceManager.GetString("ActionVibrationDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ásás rezgés időtartama (ms).
+        /// </summary>
+        public static string MineVibrationDuration {
+            get {
+                return ResourceManager.GetString("MineVibrationDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rezgés.
+        /// </summary>
+        public static string VibrationSettings {
+            get {
+                return ResourceManager.GetString("VibrationSettings", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Szélesség (9–30):.

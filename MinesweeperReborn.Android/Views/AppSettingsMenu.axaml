@@ -47,7 +47,7 @@
             <Button Classes="dialog-button" Content="{x:Static loc:Strings.Ok}" Width="105" Click="OK_Click" Margin="0,0,10,0"/>
             <Button Classes="dialog-button" Content="{x:Static loc:Strings.Cancel}" Width="105" Click="Cancel_Click"/>
         </StackPanel>
-        <GroupBox Header="Rezgés" Grid.Row="1">
+        <GroupBox Header="{x:Static loc:Strings.VibrationSettings}" Grid.Row="1">
             <StackPanel Spacing="10">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -59,7 +59,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Text="Ásás rezgés erőssége (ms)" Grid.Row="0" Grid.Column="0"/>
+                    <TextBlock Text="{x:Static loc:Strings.MineVibrationDuration}" Grid.Row="0" Grid.Column="0"/>
                     <Slider x:Name="MineVibrationSlider" Minimum="0" Maximum="1000" TickFrequency="10" IsSnapToTickEnabled="True" Grid.Row="1" Grid.Column="0" ValueChanged="MineVibrationSlider_ValueChanged"/>
                     <TextBlock x:Name="MineVibrationValue" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" TextAlignment="Right"/>
                 </Grid>
@@ -74,7 +74,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Text="Zászlózás rezgés erőssége (ms)" Grid.Row="0" Grid.Column="0"/>
+                    <TextBlock Text="{x:Static loc:Strings.ActionVibrationDuration}" Grid.Row="0" Grid.Column="0"/>
                     <Slider x:Name="ActionVibrationSlider" Minimum="0" Maximum="1000" TickFrequency="10" IsSnapToTickEnabled="True" Grid.Row="1" Grid.Column="0" ValueChanged="ActionVibrationSlider_ValueChanged"/>
                     <TextBlock x:Name="ActionVibrationValue" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" TextAlignment="Right"/>
                 </Grid>

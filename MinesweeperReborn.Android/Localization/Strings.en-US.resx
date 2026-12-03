@@ -384,6 +384,15 @@ Open the GitHub Releases page?</value>
   <data name="Yes" xml:space="preserve">
     <value>Yes</value>
   </data>
+  <data name="ActionVibrationDuration" xml:space="preserve">
+    <value>Flagging vibration duration (ms)</value>
+  </data>
+  <data name="MineVibrationDuration" xml:space="preserve">
+    <value>Digging vibration duration (ms)</value>
+  </data>
+  <data name="VibrationSettings" xml:space="preserve">
+    <value>Vibration</value>
+  </data>
   <data name="No" xml:space="preserve">
     <value>No</value>
   </data>
