@@ -215,6 +215,7 @@ internal sealed class MobileTouchInput : IDisposable
             else
                 Sounds.PlayEveryClick();
 
+            VibrationHelper.Vibrate(AppSettings.MineVibration);
             game.Dig(state.Row, state.Column);
         }
 
@@ -295,6 +296,7 @@ internal sealed class MobileTouchInput : IDisposable
 
         state.LongPress = true;
         Sounds.PlayFlag();
+        VibrationHelper.Vibrate(AppSettings.ActionVibration);
         game.Cycle(state.Row, state.Column);
         if (!AppSettings.EnableQuestionMarks && game.Status[state.Row, state.Column] == CellStatus.Questioned)
             game.Cycle(state.Row, state.Column);
