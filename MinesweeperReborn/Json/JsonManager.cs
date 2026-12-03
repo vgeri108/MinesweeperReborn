@@ -53,6 +53,8 @@ namespace MinesweeperReborn
                 EnableQuestionMarks = AppSettings.EnableQuestionMarks,
                 AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
                 ThemePreference = AppSettings.ThemePreference,
+                MineVibration = AppSettings.MineVibration,
+                ActionVibration = AppSettings.ActionVibration,
                 LongPressDuration = AppSettings.LongPressDuration
             };
 
@@ -79,6 +81,8 @@ namespace MinesweeperReborn
                     EnableQuestionMarks = AppSettings.EnableQuestionMarks,
                     AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
                     ThemePreference = AppSettings.ThemePreference,
+                    MineVibration = AppSettings.MineVibration,
+                    ActionVibration = AppSettings.ActionVibration,
                     LongPressDuration = AppSettings.LongPressDuration
                 };
             }
@@ -101,6 +105,8 @@ namespace MinesweeperReborn
             AppSettings.EnableQuestionMarks = data.EnableQuestionMarks;
             AppSettings.AutomaticUpdateSearch = data.AutomaticUpdateSearch;
             AppSettings.ThemePreference = data.ThemePreference;
+            AppSettings.MineVibration = data.MineVibration;
+            AppSettings.ActionVibration = data.ActionVibration;
             AppSettings.LongPressDuration = data.LongPressDuration;
 
             return data;
