@@ -66,4 +66,12 @@
   <ItemGroup>
     <ProjectReference Include="..\..\MinesweeperCore\MinesweeperCore\MinesweeperCore.csproj" />
   </ItemGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(USERPROFILE)\.android\MinesweeperReborn.keystore</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>minesweeperreborn</AndroidSigningKeyAlias>
+    <AndroidSigningStorePass>env:MSR_KEYSTORE_PASSWORD</AndroidSigningStorePass>
+    <AndroidSigningKeyPass>env:MSR_KEY_PASSWORD</AndroidSigningKeyPass>
+</PropertyGroup>
 </Project>
