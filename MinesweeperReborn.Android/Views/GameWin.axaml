@@ -1,10 +1,11 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:loc="clr-namespace:MinesweeperReborn.Localization;assembly=MinesweeperReborn.Android"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="MinesweeperReborn.Views.GameWin">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="clr-namespace:MinesweeperReborn.Localization;assembly=MinesweeperReborn.Android"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="MinesweeperReborn.Views.GameWin">
+
     <Grid Margin="13,5,13,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -13,9 +14,9 @@
 
         <TextBlock Text="{x:Static loc:Strings.GameResultWonMessage}"
                    Grid.Row="0"
-                   VerticalAlignment="Center" HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"
                    Margin="0,0,0,15"/>
-
 
         <Grid Grid.Row="1">
             <Grid.RowDefinitions>
@@ -23,7 +24,7 @@
                 <RowDefinition Height="20"/>
                 <RowDefinition Height="20"/>
                 <RowDefinition Height="20"/>
-                <RowDefinition Height="70"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <Grid.ColumnDefinitions>
@@ -63,21 +64,39 @@
                        VerticalAlignment="Center"
                        Margin="10,0,0,0"/>
 
-            <Grid Grid.Row="4" Margin="0,15,0,0">
-                <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                </Grid.RowDefinitions>
+            <Grid Grid.Row="4"
+                  Grid.ColumnSpan="2"
+                  Margin="0,15,0,0"
+                  RowDefinitions="Auto,Auto"
+                  RowSpacing="10">
 
-                <Button Classes="dialog-button" x:Name="NewGame" Content="{x:Static loc:Strings.NewGame}" Grid.Row="0" Margin="0,0,20,3" Click="NewGame_Click"/>
-                <Button Classes="dialog-button" x:Name="Exit" Content="{x:Static loc:Strings.Exit}" Grid.Row="1" Margin="0,2,20,0" Height="25" VerticalAlignment="Top" Click="Exit_Click"/>
+                <Button x:Name="MoreGames"
+                        Grid.Row="0"
+                        Content="{x:Static loc:Strings.MoreGames}"
+                        HorizontalAlignment="Center"
+                        Click="MoreGames_Click"/>
+
+                <Grid Grid.Row="1"
+                      ColumnDefinitions="Auto,Auto"
+                      ColumnSpacing="10"
+                      HorizontalAlignment="Center">
+
+                    <Button x:Name="NewGame"
+                            Grid.Column="0"
+                            Content="{x:Static loc:Strings.NewGame}"
+                            Click="NewGame_Click"
+                            HorizontalContentAlignment="Center"
+                            Width="120"/>
+
+                    <Button x:Name="Exit"
+                            Grid.Column="1"
+                            Content="{x:Static loc:Strings.Exit}"
+                            Click="Exit_Click"
+                            HorizontalContentAlignment="Center"
+                            Width="120"/>
+
+                </Grid>
             </Grid>
-
-            <Button Classes="dialog-button" x:Name="MoreGames" Content="{x:Static loc:Strings.MoreGames}"
-                    Grid.Row="4" Grid.Column="1"
-                    Margin="3,15,0,0" Click="MoreGames_Click"/>
-
         </Grid>
-
     </Grid>
 </UserControl>
