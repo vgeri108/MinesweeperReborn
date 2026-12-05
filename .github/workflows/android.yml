@@ -1,0 +1,181 @@
+name: Android
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout app
+        uses: actions/checkout@v4
+
+      - name: Checkout MinesweeperCore
+        uses: actions/checkout@v4
+        with:
+          repository: vgeri108/MinesweeperCore
+          path: MinesweeperCore
+
+      - name: Link MinesweeperCore for the Android project
+        shell: bash
+        run: |
+          core_link="$(dirname "$GITHUB_WORKSPACE")/MinesweeperCore"
+          if [[ -e "$core_link" ]]; then
+            echo "MinesweeperCore link location already exists: $core_link"
+            exit 1
+          fi
+          ln -s "$GITHUB_WORKSPACE/MinesweeperCore" "$core_link"
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Android workload
+        run: dotnet workload install android
+
+      - name: Determine release version
+        id: version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            release_tag="$GITHUB_REF_NAME"
+          else
+            version="$(sed -nE 's/.*<Version>([^<]+)<\/Version>.*/\1/p' MinesweeperReborn/MinesweeperReborn.csproj | head -n 1)"
+            release_tag="$version"
+          fi
+
+          if [[ -z "$version" ]]; then
+            echo "Could not determine the Android display version."
+            exit 1
+          fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$release_tag" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" ]]; then
+            echo "Missing required GitHub Actions secret: ANDROID_KEYSTORE_BASE64"
+            exit 1
+          fi
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/MinesweeperReborn.keystore"
+          chmod 600 "$RUNNER_TEMP/MinesweeperReborn.keystore"
+
+      - name: Publish signed Android APK
+        env:
+          MSR_KEYSTORE_PASSWORD: ${{ secrets.MSR_KEYSTORE_PASSWORD }}
+          MSR_KEY_PASSWORD: ${{ secrets.MSR_KEY_PASSWORD }}
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          if [[ -z "$MSR_KEYSTORE_PASSWORD" || -z "$MSR_KEY_PASSWORD" ]]; then
+            echo "Missing required GitHub Actions secret: MSR_KEYSTORE_PASSWORD or MSR_KEY_PASSWORD"
+            exit 1
+          fi
+
+          dotnet publish "MinesweeperReborn.Android/MinesweeperReborn.Android.csproj" \
+            -c Release \
+            -f net10.0-android \
+            -p:AndroidPackageFormat=apk \
+            -p:AndroidSigningKeyStore="$RUNNER_TEMP/MinesweeperReborn.keystore" \
+            -p:ApplicationVersion="$GITHUB_RUN_NUMBER" \
+            -p:ApplicationDisplayVersion="$APP_VERSION"
+
+      - name: Remove signing keystore
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/MinesweeperReborn.keystore"
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinesweeperReborn-Android-${{ github.run_number }}
+          path: MinesweeperReborn.Android/bin/Release/net10.0-android/publish/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Create draft release and upload APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.version.outputs.release_tag }}
+        shell: bash
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            if ! gh release create "$RELEASE_TAG" \
+              --draft \
+              --title "$RELEASE_TAG" \
+              --generate-notes \
+              --target "$GITHUB_SHA"; then
+              gh release view "$RELEASE_TAG" >/dev/null
+            fi
+          fi
+
+          upload_without_overwrite() {
+            local path="$1"
+            local filename="${path##*/}"
+            local stem="$filename"
+            local extension=""
+            local suffix=2
+            local candidate="$filename"
+
+            if [[ "$filename" == *.* ]]; then
+              stem="${filename%.*}"
+              extension=".${filename##*.}"
+            fi
+
+            while true; do
+              local assets
+              assets="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name')"
+
+              if grep -Fqx -- "$candidate" <<< "$assets"; then
+                candidate="${stem} (${suffix})${extension}"
+                suffix=$((suffix + 1))
+                continue
+              fi
+
+              if gh release upload "$RELEASE_TAG" "${path}#${candidate}"; then
+                echo "Uploaded $candidate"
+                return 0
+              fi
+
+              assets="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name')"
+              if grep -Fqx -- "$candidate" <<< "$assets"; then
+                candidate="${stem} (${suffix})${extension}"
+                suffix=$((suffix + 1))
+                continue
+              fi
+
+              echo "Failed to upload $path to release $RELEASE_TAG" >&2
+              return 1
+            done
+          }
+
+          shopt -s nullglob
+          apks=(MinesweeperReborn.Android/bin/Release/net10.0-android/publish/*.apk)
+          if [[ ${#apks[@]} -eq 0 ]]; then
+            echo "No APK was produced."
+            exit 1
+          fi
+
+          for apk in "${apks[@]}"; do
+            upload_without_overwrite "$apk"
+          done
