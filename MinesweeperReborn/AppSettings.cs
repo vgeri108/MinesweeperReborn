@@ -54,7 +54,7 @@ namespace MinesweeperReborn
 
         //Settings on Android
         public static int MineVibration = 0;
-        public static int ActionVibration = 300;
-        public static int LongPressDuration = 300;
+        public static int ActionVibration = 100;
+        public static int LongPressDuration = 350;
     }
 }
