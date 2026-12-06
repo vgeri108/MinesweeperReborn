@@ -2,10 +2,10 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.0.3</Version>
+    <Version>1.1.0</Version>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <CommitHash>e10c723</CommitHash>
+    <CommitHash>3f75fa3</CommitHash>
     <ApplicationIcon>AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 

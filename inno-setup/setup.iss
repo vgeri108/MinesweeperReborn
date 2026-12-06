@@ -1,7 +1,7 @@
 
 #define MyAppName "Minesweeper Reborn"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.3"
+  #define MyAppVersion "1.1.0"
 #endif
 #define MyAppPublisher "vgeri108"
 #define MyAppURL "https://github.com/vgeri108/MinesweeperReborn"
