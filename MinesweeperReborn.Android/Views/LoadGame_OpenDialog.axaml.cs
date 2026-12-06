@@ -33,6 +33,7 @@ namespace MinesweeperReborn.Views
         private readonly Action LoadGame;
 
         public override string DisplayTitle => Strings.LoadGameDialogTitle;
+        public override bool IsCompactDialog => true;
         public LoadGame_OpenDialog(Game _game, Action loadGame)
         {
             InitializeComponent();

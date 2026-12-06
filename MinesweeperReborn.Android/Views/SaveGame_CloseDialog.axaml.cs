@@ -33,6 +33,7 @@ namespace MinesweeperReborn.Views
         private Game game;
 
         public override string DisplayTitle => Strings.SaveGameCloseDialogTitle;
+        public override bool IsCompactDialog => true;
         public SaveGame_CloseDialog(Game _game)
         {
             InitializeComponent();

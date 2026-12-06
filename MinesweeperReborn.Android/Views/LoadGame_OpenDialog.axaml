@@ -15,7 +15,7 @@
                Foreground="#FF025DD0" FontSize="17"
                Margin="15,15,0,0"/>
 
-        <Grid Grid.Row="1" Width="400" HorizontalAlignment="Right">
+        <Grid Grid.Row="1" HorizontalAlignment="Stretch">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>

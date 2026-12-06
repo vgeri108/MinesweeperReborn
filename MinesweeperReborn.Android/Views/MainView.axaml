@@ -21,5 +21,33 @@
             </DockPanel>
         </Border>
         <ContentControl x:Name="ContentHost" Grid.Row="1"/>
+        <Grid x:Name="CompactDialogOverlay"
+              Grid.RowSpan="2"
+              IsVisible="False"
+              Background="#99000000">
+            <Border x:Name="CompactDialogSurface"
+                    Margin="16"
+                    Padding="12"
+                    MaxWidth="500"
+                    MaxHeight="600"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock x:Name="CompactDialogTitle"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="4,0,4,8"/>
+                    <ScrollViewer Grid.Row="1"
+                                  MaxHeight="548"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <ContentControl x:Name="CompactDialogHost"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

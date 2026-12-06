@@ -33,6 +33,7 @@ namespace MinesweeperReborn.Views
         private readonly Action closeApplication;
 
         public override string DisplayTitle => Strings.GameResultLostTitle;
+        public override bool IsCompactDialog => true;
 
         public GameLose(Game game, Action startNewGame, Action replayGame, Action closeApplication)
         {

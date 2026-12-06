@@ -9,6 +9,7 @@ namespace MinesweeperReborn;
 public abstract class MobileView : UserControl
 {
     public virtual string DisplayTitle => GetType().Name;
+    public virtual bool IsCompactDialog => false;
 
     public virtual void Close(object? result = null)
     {
@@ -25,20 +26,21 @@ public static class MobileNavigation
 
     private static readonly List<Entry> Views = new();
     private static ContentControl? host;
+    private static ContentControl? dialogHost;
 
     public static event Action? StateChanged;
     public static Func<bool>? BackRequested { get; set; }
     public static Action? ExitRequested { get; set; }
-    public static bool HasPreviousView => Views.Count > 1;
+    public static bool HasPreviousView => Views.Count > 1 && !CurrentView!.IsCompactDialog;
     public static MobileView? CurrentView => Views.Count == 0 ? null : Views[Views.Count - 1].View;
 
-    public static void Initialize(ContentControl contentHost, MobileView mainView)
+    public static void Initialize(ContentControl contentHost, MobileView mainView, ContentControl compactDialogHost)
     {
         host = contentHost;
+        dialogHost = compactDialogHost;
         Views.Clear();
         Views.Add(new Entry(mainView, null));
-        host.Content = mainView;
-        StateChanged?.Invoke();
+        UpdateHost();
     }
 
     public static async Task ShowDialogAsync(MobileView view)
@@ -74,8 +76,7 @@ public static class MobileNavigation
 
         Entry entry = Views[Views.Count - 1];
         Views.RemoveAt(Views.Count - 1);
-        host!.Content = Views[Views.Count - 1].View;
-        StateChanged?.Invoke();
+        UpdateHost();
         entry.Completion?.TrySetResult(result);
     }
 
@@ -100,7 +101,21 @@ public static class MobileNavigation
         }
 
         Views.Add(new Entry(view, completion));
-        host.Content = view;
+        UpdateHost();
+    }
+
+    private static void UpdateHost()
+    {
+        MobileView? currentView = CurrentView;
+        MobileView? screenView = null;
+        foreach (Entry entry in Views)
+        {
+            if (!entry.View.IsCompactDialog)
+                screenView = entry.View;
+        }
+
+        host!.Content = screenView;
+        dialogHost!.Content = currentView?.IsCompactDialog == true ? currentView : null;
         StateChanged?.Invoke();
     }
 }
