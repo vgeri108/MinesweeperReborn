@@ -41,6 +41,10 @@ jobs:
   build-windows:
     needs: version
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [win-x64, win-arm64]
     steps:
       - uses: actions/checkout@v4
 
@@ -50,13 +54,13 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore "MinesweeperReborn/MinesweeperReborn.csproj" -r win-x64
+        run: dotnet restore "MinesweeperReborn/MinesweeperReborn.csproj" -r ${{ matrix.rid }}
 
       - name: Publish
         run: >
           dotnet publish "MinesweeperReborn/MinesweeperReborn.csproj"
           -c Release
-          -r win-x64
+          -r ${{ matrix.rid }}
           --self-contained true
           --no-restore
           -o publish
@@ -69,6 +73,7 @@ jobs:
         working-directory: inno-setup
         env:
           APP_VERSION: ${{ needs.version.outputs.version }}
+          RID: ${{ matrix.rid }}
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 
@@ -82,17 +87,23 @@ jobs:
             throw "Inno Setup compilation failed!"
           }
 
+          Rename-Item -Path "Output\MinesweeperReborn_setup.exe" -NewName ("MinesweeperReborn-{0}-setup.exe" -f $env:RID)
+
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
-          name: MinesweeperReborn-Windows-${{ needs.version.outputs.version }}
-          path: inno-setup/Output/MinesweeperReborn_setup.exe
+          name: MinesweeperReborn-Windows-${{ matrix.rid }}-${{ needs.version.outputs.version }}
+          path: inno-setup/Output/MinesweeperReborn-${{ matrix.rid }}-setup.exe
           if-no-files-found: error
           retention-days: 14
 
   build-linux:
     needs: version
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [linux-x64, linux-arm64]
     steps:
       - uses: actions/checkout@v4
 
@@ -102,27 +113,28 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore "MinesweeperReborn/MinesweeperReborn.csproj" -r linux-x64
+        run: dotnet restore "MinesweeperReborn/MinesweeperReborn.csproj" -r ${{ matrix.rid }}
 
       - name: Publish
         run: >
           dotnet publish "MinesweeperReborn/MinesweeperReborn.csproj"
           -c Release
-          -r linux-x64
+          -r ${{ matrix.rid }}
           --self-contained true
           --no-restore
-          -o publish/linux-x64
+          -o publish/${{ matrix.rid }}
 
       - name: Package Linux build
         env:
           APP_VERSION: ${{ needs.version.outputs.version }}
-        run: tar -czf "MinesweeperReborn-linux-x64-v${APP_VERSION}.tar.gz" -C publish/linux-x64 .
+          RID: ${{ matrix.rid }}
+        run: tar -czf "MinesweeperReborn-${RID}-v${APP_VERSION}.tar.gz" -C "publish/${RID}" .
 
       - name: Upload Linux package
         uses: actions/upload-artifact@v4
         with:
-          name: MinesweeperReborn-Linux-${{ needs.version.outputs.version }}
-          path: MinesweeperReborn-linux-x64-v${{ needs.version.outputs.version }}.tar.gz
+          name: MinesweeperReborn-Linux-${{ matrix.rid }}-${{ needs.version.outputs.version }}
+          path: MinesweeperReborn-${{ matrix.rid }}-v${{ needs.version.outputs.version }}.tar.gz
           if-no-files-found: error
           retention-days: 14
 
@@ -136,13 +148,25 @@ jobs:
       - name: Download Windows installer
         uses: actions/download-artifact@v4
         with:
-          name: MinesweeperReborn-Windows-${{ needs.version.outputs.version }}
+          name: MinesweeperReborn-Windows-win-x64-${{ needs.version.outputs.version }}
           path: release-assets
 
-      - name: Download Linux package
+      - name: Download Windows ARM64 installer
         uses: actions/download-artifact@v4
         with:
-          name: MinesweeperReborn-Linux-${{ needs.version.outputs.version }}
+          name: MinesweeperReborn-Windows-win-arm64-${{ needs.version.outputs.version }}
+          path: release-assets
+
+      - name: Download Linux x64 package
+        uses: actions/download-artifact@v4
+        with:
+          name: MinesweeperReborn-Linux-linux-x64-${{ needs.version.outputs.version }}
+          path: release-assets
+
+      - name: Download Linux ARM64 package
+        uses: actions/download-artifact@v4
+        with:
+          name: MinesweeperReborn-Linux-linux-arm64-${{ needs.version.outputs.version }}
           path: release-assets
 
       - name: Create draft release
