@@ -23,8 +23,9 @@
         <ContentControl x:Name="ContentHost" Grid.Row="1"/>
         <Grid x:Name="CompactDialogOverlay"
               Grid.RowSpan="2"
-              IsVisible="False"
-              Background="#99000000">
+              IsVisible="False">
+            <Border Background="#99000000"
+                    PointerPressed="CompactDialogBackdrop_PointerPressed"/>
             <Border x:Name="CompactDialogSurface"
                     Margin="16"
                     Padding="12"

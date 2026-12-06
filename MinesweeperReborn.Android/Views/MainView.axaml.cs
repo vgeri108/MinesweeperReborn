@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Styling;
@@ -32,4 +33,7 @@ public partial class MainView : UserControl
     }
 
     private void Back_Click(object? sender, RoutedEventArgs e) => MobileNavigation.TryGoBack();
+
+    private void CompactDialogBackdrop_PointerPressed(object? sender, PointerPressedEventArgs e) =>
+        MobileNavigation.TryGoBack();
 }
