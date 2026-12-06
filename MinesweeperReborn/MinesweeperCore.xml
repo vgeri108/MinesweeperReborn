@@ -575,6 +575,12 @@
             Statisztikák kezelése
             </summary>
         </member>
+        <member name="M:MinesweeperCore.Statistics.GetIds">
+            <summary>
+            A mentett statisztikákhoz tartozó nehézségazonosítók lekérése.
+            </summary>
+            <returns>A statisztikák azonosítóinak listája.</returns>
+        </member>
         <member name="M:MinesweeperCore.Statistics.Get(System.String)">
             <summary>
             Statisztikák lekérése egy adott nehézségű pályához
