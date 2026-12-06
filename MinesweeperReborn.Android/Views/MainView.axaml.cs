@@ -21,10 +21,10 @@ public partial class MainView : UserControl
     {
         NavigationBar.IsVisible = MobileNavigation.HasPreviousView;
         CompactDialogOverlay.IsVisible = MobileNavigation.CurrentView?.IsCompactDialog == true;
-        CompactDialogSurface.Background = new SolidColorBrush(
-            Avalonia.Application.Current?.ActualThemeVariant == ThemeVariant.Dark
-                ? Color.Parse("#FF2B2B2B")
-                : Color.Parse("#FFF5F5F5"));
+        var isDarkTheme = Avalonia.Application.Current?.ActualThemeVariant == ThemeVariant.Dark;
+        var surfaceColor = isDarkTheme ? Color.Parse("#FF2B2B2B") : Color.Parse("#FFF5F5F5");
+        NavigationBar.Background = new SolidColorBrush(surfaceColor);
+        CompactDialogSurface.Background = new SolidColorBrush(surfaceColor);
         if (MobileNavigation.CurrentView is MobileView view)
         {
             PageTitle.Text = view.DisplayTitle;
