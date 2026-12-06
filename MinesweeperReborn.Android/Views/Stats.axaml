@@ -11,18 +11,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid ColumnSpacing="10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition />
-                <ColumnDefinition Width="auto"/>
-            </Grid.ColumnDefinitions>
-
+        <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
             <ListBox x:Name="Difficulties"
+                      Grid.Row="0"
                       SelectionChanged="Difficulties_SelectionChanged"
                       VerticalAlignment="Top"
-                      HorizontalAlignment="Left"
-                      Width="150">
+                      MaxHeight="120">
                  <ListBox.ContextMenu>
                      <ContextMenu>
                          <MenuItem x:Name="RenameMenuItem" Header="{x:Static loc:Strings.StatisticsRenameDifficulty}" Click="Rename_Click"/>
@@ -30,8 +24,8 @@
                  </ListBox.ContextMenu>
              </ListBox>
 
-            <GroupBox Grid.Column="1"
-                      Header="{x:Static loc:Strings.StatisticsBestTimes}" Margin="15,0,15,0"
+            <GroupBox Grid.Row="1"
+                      Header="{x:Static loc:Strings.StatisticsBestTimes}"
                       VerticalAlignment="Top"
                       Height="140">
                 <Grid x:Name="BestTimes">
@@ -50,7 +44,7 @@
                 </Grid>
             </GroupBox>
 
-            <StackPanel Grid.Column="2" Margin="0,0,60,0">
+            <StackPanel Grid.Row="2">
                 <TextBlock x:Name="PlayedGames"/>
                 <TextBlock x:Name="WinnedGames"/>
                 <TextBlock x:Name="WinPercentage"/>
