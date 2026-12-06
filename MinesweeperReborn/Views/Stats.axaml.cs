@@ -60,6 +60,16 @@ namespace MinesweeperReborn.Views
             AddDifficulty(PredefinedDifficulty.Get(Difficulty.Intermediate));
             AddDifficulty(PredefinedDifficulty.Get(Difficulty.Expert));
 
+            foreach (string id in Statistics.GetIds())
+            {
+                string[] parts = id.Split('_');
+                if (parts.Length == 3 &&
+                    int.TryParse(parts[0], out int height) &&
+                    int.TryParse(parts[1], out int width) &&
+                    int.TryParse(parts[2], out int mines))
+                    AddDifficulty(new DifficultySettings(height, width, mines));
+            }
+
             DifficultySettings currentDifficulty = new(game.Height, game.Width, game.MineCount);
             selectedStatisticsId = game.StatisticsId;
             if (!difficulties.ContainsKey(selectedStatisticsId))
