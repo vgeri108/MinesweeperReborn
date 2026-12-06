@@ -7,8 +7,8 @@
     <Nullable>enable</Nullable>
     <ApplicationId>com.vgeri108.minesweeperreborn</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion>1.1.1</ApplicationDisplayVersion>
-    <CommitHash>fd80624</CommitHash>
+    <ApplicationDisplayVersion>1.1.2</ApplicationDisplayVersion>
+    <CommitHash>e31d87a</CommitHash>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
   </PropertyGroup>
