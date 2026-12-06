@@ -35,8 +35,7 @@
             <StackPanel x:Name="ThemeLicenseRow"
                         Orientation="Horizontal"
                         IsVisible="False">
-                <TextBlock Text="{x:Static loc:Strings.ThemeLicenseLabel}"
-                           Foreground="White"/>
+                <TextBlock Text="{x:Static loc:Strings.ThemeLicenseLabel}"/>
                 <TextBlock x:Name="ThemeLicenseName"
                            Margin="4,0,0,0"
                            Foreground="#80BFFF"
