@@ -1,5 +1,5 @@
 
-#define MyAppName "MinesweeperReborn"
+#define MyAppName "Minesweeper Reborn"
 #ifndef MyAppVersion
   #define MyAppVersion "1.0.3"
 #endif
