@@ -37,5 +37,8 @@ namespace MinesweeperReborn
         public bool EnableQuestionMarks { get; set; }
         public bool AutomaticUpdateSearch { get; set; } = true;
         public AppThemePreference ThemePreference { get; set; } = AppThemePreference.System;
+        public int MineVibration { get; set; }
+        public int ActionVibration { get; set; } = 300;
+        public int LongPressDuration { get; set; } = 300;
     }
 }

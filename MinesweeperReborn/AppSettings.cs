@@ -51,5 +51,10 @@ namespace MinesweeperReborn
 
         public static bool AutomaticUpdateSearch = true;
         public static AppThemePreference ThemePreference = AppThemePreference.System;
+
+        //Settings on Android
+        public static int MineVibration = 0;
+        public static int ActionVibration = 300;
+        public static int LongPressDuration = 300;
     }
 }

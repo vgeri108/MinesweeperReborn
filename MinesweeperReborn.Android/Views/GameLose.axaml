@@ -1,0 +1,72 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="clr-namespace:MinesweeperReborn.Localization;assembly=MinesweeperReborn.Android"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="MinesweeperReborn.Views.GameLose">
+    <Grid Margin="13,5,13,15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{x:Static loc:Strings.GameResultLostMessage}"
+                   HorizontalAlignment="Stretch"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   Grid.Row="0"
+                   Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Margin="10,0,0,0" Spacing="6">
+            <TextBlock x:Name="TimeText"
+                       Text=""
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="BestTime"
+                       Text=""
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="Date"
+                       Text=""
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="PlayedGames"
+                       Text=""
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="WinnedGames"
+                       Text=""
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="PercentageRating"
+                       Text=""
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Button Classes="dialog-button" Grid.Row="2" Content="{x:Static loc:Strings.MoreGames}"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Margin="0,0,0,20" Click="MoreGames_Click"/>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="10">
+
+            <Button x:Name="Exit"
+                    Content="{x:Static loc:Strings.Exit}"
+                    Click="Exit_Click"/>
+
+            <Button x:Name="Replay"
+                    Content="{x:Static loc:Strings.GameResultReplay}"
+                    Click="Replay_Click"/>
+
+            <Button x:Name="NewGame"
+                    Content="{x:Static loc:Strings.NewGame}"
+                    Click="NewGame_Click"/>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

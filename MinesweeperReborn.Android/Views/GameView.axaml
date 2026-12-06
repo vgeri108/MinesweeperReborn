@@ -1,0 +1,114 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:loc="clr-namespace:MinesweeperReborn.Localization;assembly=MinesweeperReborn.Android"
+        mc:Ignorable="d"
+        x:Class="MinesweeperReborn.GameView">
+    <Grid x:Name="RootGrid">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0" Background="{DynamicResource ThemeBackgroundBrush}">
+            <MenuItem x:Name="GameMenuRoot" Header="{x:Static loc:Strings.GameMenu}">
+                <MenuItem Header="{x:Static loc:Strings.NewGame}" x:Name="NewGame" Click="NewGame_Click"/>
+                <Separator/>
+                <MenuItem Header="{x:Static loc:Strings.Statistics}" x:Name="Stats" Click="Stats_Click"/>
+                <MenuItem Header="{x:Static loc:Strings.Settings}" x:Name="Settings" Click="Settings_Click"/>
+                <MenuItem Header="{x:Static loc:Strings.ChangeAppearance}" x:Name="AppearanceMenu" Click="AppearanceMenu_Click"/>
+                <Separator/>
+                <MenuItem Header="{x:Static loc:Strings.Exit}" x:Name="Exit" Click="Exit_Click"/>
+            </MenuItem>
+
+            <MenuItem x:Name="SettingsMenuRoot" Header="{x:Static loc:Strings.Settings}">
+                <MenuItem Header="{x:Static loc:Strings.GameSettings}" Click="Settings_Click"/>
+                <MenuItem Header="{x:Static loc:Strings.ApplicationSettings}" Click="ApplicationSettings_Click"/>
+                <Separator/>
+                <MenuItem Header="{x:Static loc:Strings.CheckForUpdates}" x:Name="CheckForUpdates" Click="CheckForUpdates_Click"/>
+            </MenuItem>
+
+            <MenuItem x:Name="HelpMenuRoot" Header="{x:Static loc:Strings.HelpMenu}">
+                <MenuItem Header="{x:Static loc:Strings.ShowHelp}" x:Name="Help" Click="Help_Click"/>
+                <Separator/>
+                <MenuItem Header="{x:Static loc:Strings.AboutMenu}" x:Name="About" Click="About_Click"/>
+                <Separator/>
+                <MenuItem Header="{x:Static loc:Strings.MoreGames}" x:Name="MoreGames" Click="MoreGames_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <Grid Grid.Row="1" Margin="10,10,10,0" RowDefinitions="*,Auto">
+            <ScrollViewer x:Name="BoardScrollViewer"
+                          Grid.Row="0"
+                          HorizontalContentAlignment="Center"
+                          VerticalContentAlignment="Center"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto">
+                <LayoutTransformControl x:Name="BoardTransform">
+                    <Viewbox x:Name="BoardBaseViewbox"
+                             Stretch="Uniform"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center">
+                        <Grid Width="400">
+                            <UniformGrid x:Name="GameBoard"
+                                         Rows="5"
+                                         Columns="10"
+                                         Margin="0,0,0,10"/>
+                        </Grid>
+                    </Viewbox>
+                </LayoutTransformControl>
+            </ScrollViewer>
+
+            <DockPanel x:Name="BoardFooter"
+                       Grid.Row="1"
+                       Margin="10"
+                       LastChildFill="True">
+                <StackPanel DockPanel.Dock="Left"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Image x:Name="ClockImage"
+                           Width="40"
+                           Height="40"
+                           Margin="0,0,8,0"/>
+                    <Border x:Name="TimerBox"
+                            BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="8,4"
+                            MinWidth="80">
+                        <TextBlock x:Name="Timer"
+                                   Text="0"
+                                   FontSize="18"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Border x:Name="MineCounterBox"
+                            BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="8,4"
+                            MinWidth="80"
+                            Margin="0,0,8,0">
+                        <TextBlock x:Name="MineCounter"
+                                   Text="10"
+                                   FontSize="18"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    <Image x:Name="FlowerImage"
+                           Width="40"
+                           Height="40"/>
+                </StackPanel>
+                <Grid/>
+            </DockPanel>
+        </Grid>
+
+    </Grid>
+</UserControl>

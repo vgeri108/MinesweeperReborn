@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MinesweeperReborn.Android.Views.MainView">
+    <Grid RowDefinitions="Auto,*">
+        <Border x:Name="NavigationBar"
+                Grid.Row="0"
+                Padding="8"
+                IsVisible="False"
+                Background="#FF303030">
+            <DockPanel>
+                <Button x:Name="BackButton"
+                        DockPanel.Dock="Left"
+                        Content="‹"
+                        FontSize="24"
+                        Padding="12,0"
+                        Click="Back_Click"/>
+                <TextBlock x:Name="PageTitle"
+                           VerticalAlignment="Center"
+                           FontSize="18"
+                           Margin="12,0"/>
+            </DockPanel>
+        </Border>
+        <ContentControl x:Name="ContentHost" Grid.Row="1"/>
+        <Grid x:Name="CompactDialogOverlay"
+              Grid.RowSpan="2"
+              IsVisible="False">
+            <Border Background="#99000000"
+                    PointerPressed="CompactDialogBackdrop_PointerPressed"/>
+            <Border x:Name="CompactDialogSurface"
+                    Margin="16"
+                    Padding="12"
+                    MaxWidth="500"
+                    MaxHeight="600"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock x:Name="CompactDialogTitle"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="4,0,4,8"/>
+                    <ScrollViewer Grid.Row="1"
+                                  MaxHeight="548"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <ContentControl x:Name="CompactDialogHost"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

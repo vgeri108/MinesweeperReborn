@@ -1,0 +1,77 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <RootNamespace>MinesweeperReborn</RootNamespace>
+    <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ApplicationId>com.vgeri108.minesweeperreborn</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.3</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\MinesweeperReborn\Assets\**\*">
+      <Link>Assets\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <AndroidAsset Include="..\MinesweeperReborn\Assets\**\*">
+      <Link>Assets\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </AndroidAsset>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\MinesweeperReborn\AppSettings.cs" Link="Shared\AppSettings.cs" />
+    <Compile Include="..\MinesweeperReborn\AssetPaths.cs" Link="Shared\AssetPaths.cs" />
+    <Compile Include="..\MinesweeperReborn\BoardClicks.cs" Link="Shared\BoardClicks.cs" />
+    <Compile Include="..\MinesweeperReborn\Draw.cs" Link="Shared\Draw.cs" />
+    <Compile Include="..\MinesweeperReborn\GameDetails.cs" Link="Shared\GameDetails.cs" />
+    <Compile Include="..\MinesweeperReborn\SaveGameHelper.cs" Link="Shared\SaveGameHelper.cs" />
+    <Compile Include="..\MinesweeperReborn\Sounds.cs" Link="Shared\Sounds.cs" />
+    <Compile Include="..\MinesweeperReborn\ThemeConfig.cs" Link="Shared\ThemeConfig.cs" />
+    <Compile Include="..\MinesweeperReborn\ThemeFinder.cs" Link="Shared\ThemeFinder.cs" />
+    <Compile Include="..\MinesweeperReborn\ThemeManager.cs" Link="Shared\ThemeManager.cs" />
+    <Compile Include="..\MinesweeperReborn\Json\AppSettingsData.cs" Link="Shared\Json\AppSettingsData.cs" />
+    <Compile Include="..\MinesweeperReborn\Json\JsonManager.cs" Link="Shared\Json\JsonManager.cs" />
+    <Compile Include="..\MinesweeperReborn\Localization\LanguageSettings.cs" Link="Shared\Localization\LanguageSettings.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AndroidResource Include="icon.png">
+      <Link>Resources\drawable\icon.png</Link>
+    </AndroidResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Android" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="SoundFlow" Version="1.4.2" />
+    <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.0.1.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\MinesweeperCore\MinesweeperCore\MinesweeperCore.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(USERPROFILE)\.android\MinesweeperReborn.keystore</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>minesweeperreborn</AndroidSigningKeyAlias>
+    <AndroidSigningStorePass>env:MSR_KEYSTORE_PASSWORD</AndroidSigningStorePass>
+    <AndroidSigningKeyPass>env:MSR_KEY_PASSWORD</AndroidSigningKeyPass>
+</PropertyGroup>
+</Project>
